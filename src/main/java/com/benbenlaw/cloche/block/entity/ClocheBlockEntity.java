@@ -246,7 +246,7 @@ public class ClocheBlockEntity extends SyncableBlockEntity implements MenuProvid
         if (level == null || mutationUpgradeCount <= 0) return;
 
         int CHANCE_OF_MUTATION = 25; //Chance per upgrade as a percentage
-        if (level.getRandom().nextInt(100) >= CHANCE_OF_MUTATION) return;
+        if (level.getRandom().nextInt(100) >= CHANCE_OF_MUTATION * mutationUpgradeCount) return;
 
         ItemStack original = inputHandler.getResource(SEED_SLOT).toStack();
         if (original.isEmpty()) return;
